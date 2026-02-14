@@ -16,7 +16,7 @@ label.pack(pady=5)
 entry = tk.Entry(root, width=50)
 entry.pack(pady=5)
 
-lnspace = tk.Label(root, text="Введите размах поля графика:")
+lnspace = tk.Label(root, text="Введите размах поля графика (по умолчанию 15):")
 lnspace.pack(pady=5)
 
 lnspace_get = tk.Entry(root, width=50)
@@ -32,6 +32,8 @@ def plot_graph():
 
     expr = entry.get()
     lnspace_f = lnspace_get.get()
+    if lnspace_f == '':
+        lnspace_f = 15
 
     x = np.linspace(-int(lnspace_f), int(lnspace_f), 1000)
     allowed = {
